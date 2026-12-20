@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: finops_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finops_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finops_local_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-finops_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finops_user} -d ${POSTGRES_DB:-finops_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: finops_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: finops_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-finops_user}:${POSTGRES_PASSWORD_URLENCODED:-finops_local_pass}@postgres:5432/${POSTGRES_DB:-finops_db}
+      SYNC_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-finops_user}:${POSTGRES_PASSWORD_URLENCODED:-finops_local_pass}@postgres:5432/${POSTGRES_DB:-finops_db}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: finops_worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-finops_user}:${POSTGRES_PASSWORD_URLENCODED:-finops_local_pass}@postgres:5432/${POSTGRES_DB:-finops_db}
+      SYNC_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-finops_user}:${POSTGRES_PASSWORD_URLENCODED:-finops_local_pass}@postgres:5432/${POSTGRES_DB:-finops_db}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    volumes:
+      - ./server:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --beat --loglevel=info
+
+volumes:
+  postgres_data:
+  redis_data:

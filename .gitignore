@@ -1,0 +1,19 @@
+# Environment variables (keep .env.example, ignore real .env)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / React
+client/node_modules/
+client/dist/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
