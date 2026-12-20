@@ -11,6 +11,7 @@ From the outer `cloud-finops-dashboard-v2` folder, run:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\start-project.ps1
 ```
 
+
 If the terminal is already in the inner `cloud-finops-dashboard` project folder, run:
 
 ```powershell
