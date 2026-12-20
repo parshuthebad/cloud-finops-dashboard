@@ -39,6 +39,8 @@ Open the **inner** `cloud-finops-dashboard` folder in VS Code. It is the folder 
 Set-Location .\cloud-finops-dashboard
 ```
 
+
+
 Run the commands below from this project root.
 
 ### 1. Configure the environment
