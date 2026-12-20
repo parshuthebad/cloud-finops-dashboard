@@ -15,9 +15,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\sta
 ```
 
 
-
-
-
 If the terminal is already in the inner `cloud-finops-dashboard` project folder, run:
 
 ```powershell
