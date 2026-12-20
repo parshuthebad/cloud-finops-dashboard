@@ -137,6 +137,14 @@ Password: `Password123!`
 
 complete comand to run 
 
+$root = "C:\Users\paras\Downloads\zero-trust-auth-platform-updated\zero-trust-auth-platform"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$root\server'; npm run dev"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$root\client'; npm run dev"
+Start-Sleep -Seconds 3
+Start-Process "http://localhost:5173"
+
+
+
 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\start-project.ps1# cloud-finops-dashboard
 # cloud-finops-dashboard
