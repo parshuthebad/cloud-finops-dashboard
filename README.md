@@ -146,5 +146,6 @@ Start-Process "http://localhost:5173"
 
 
 
+
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\start-project.ps1# cloud-finops-dashboard
 # cloud-finops-dashboard
