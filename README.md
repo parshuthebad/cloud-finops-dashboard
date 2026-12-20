@@ -130,5 +130,6 @@ Password: `Password123!`
 
 complete comand to run 
 
+
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\start-project.ps1# cloud-finops-dashboard
 # cloud-finops-dashboard
