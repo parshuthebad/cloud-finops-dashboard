@@ -1,5 +1,6 @@
 # Cloud Cost Optimization (FinOps) Dashboard
 
+
 A production-ready, multi-cloud FinOps platform that unifies **AWS** and **Azure** billing & utilization data into a single PostgreSQL 16 schema, automatically detects idle compute/storage waste, forecasts end-of-month spend against budgets, and provides an executive React dashboard with one-click/bulk savings approvals and immutable audit logging.
 
 ## Start the entire project with one command (Windows)
