@@ -7,6 +7,9 @@ A production-ready, multi-cloud FinOps platform that unifies **AWS** and **Azure
 
 From the outer `cloud-finops-dashboard-v2` folder, run:
 
+
+
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\cloud-finops-dashboard\start-project.ps1
 ```
